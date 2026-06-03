@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Krupa Fabrication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Dark Premium Industrial Color Scheme Scheme */v
+    --navy: #121214;          /* Matte Dark Grey/Black */
+    --navy-dark: #08080a;     /* Stark Pitch Black Background */
+    --navy-light: #1a1a1e;    /* Card/Section Elevated Black Tint */
+    --gray-light: #f3f4f6;
+    --gray-dark: #0d0d11;     /* Secondary Dark Section Background */
+    --white: #ffffff;
+    --accent: #ff3c20;        /* Vivid High-Contrast Red-Orange Indicator Accent */
+    --accent-light: #ff573f;
+    --steel: #a0a0aa;
+    --text-muted: #71717a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy-dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(8, 8, 10, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 60, 32, 0.15);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: #e4e4e7;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: var(--accent-light); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 25px; height: 2px;
+    background: var(--white); transition: 0.3s;
+  }
+
+  /* ===== HERO ===== */
+  #home {
+    min-height: 100vh;
+    background:
+      linear-gradient(135deg, rgba(8,8,10,0.95) 0%, rgba(13,13,17,0.85) 60%, rgba(0,0,0,0.9) 100%),
+      url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600&q=80') center/cover no-repeat;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent, transparent 80px,
+      rgba(255,255,255,0.01) 80px, rgba(255,255,255,0.01) 81px
+    );
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 750px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 60, 32, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(255, 60, 32, 0.25);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 2rem;
+    border-radius: 3px;
+  }
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+  .hero-title .line2 { color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--steel);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 14px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--white);
+    padding: 14px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute; right: 5%; bottom: 15%;
+    display: flex; flex-direction: column; gap: 2rem;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: -1px;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 100px 5%; }
+  .section-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .section-sub {
+    color: var(--steel);
+    font-size: 1rem;
+    font-weight: 400;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .divider {
+    width: 40px; height: 4px;
+    background: var(--accent);
+    margin: 1.25rem 0 2.5rem;
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%; height: 500px;
+    object-fit: cover;
+    filter: brightness(0.7) grayscale(20%);
+    border-radius: 6px;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: -15px; left: -15px;
+    width: calc(100% + 30px); height: calc(100% + 30px);
+    border: 2px solid rgba(255, 60, 32, 0.3);
+    z-index: -1;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .about-img-year {
+    position: absolute;
+    bottom: 25px; left: 25px;
+    background: var(--navy-dark);
+    border-left: 4px solid var(--accent);
+    padding: 16px 24px;
+  }
+  .about-img-year .y-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .about-img-year .y-text {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--steel);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .af-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--navy-dark);
+    border-radius: 4px;
+  }
+  .af-icon { font-size: 1.3rem; }
+  .af-text { font-size: 0.85rem; color: var(--steel); font-weight: 400; line-height: 1.5; }
+  .af-text strong { display: block; color: var(--white); font-size: 0.9rem; margin-bottom: 4px; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+  
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .team-card {
+    background: var(--navy-dark);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .team-card:hover { transform: translateY(-5px); }
+  .team-card img { width: 100%; height: 260px; object-fit: cover; object-position: top; filter: brightness(0.8); }
+  .team-info { padding: 1.5rem; background: var(--navy-dark); border-top: 2px solid rgba(255, 60, 32, 0.2); }
+  .team-name { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; }
+  .team-role { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.5px; font-weight: 500; margin-top: 4px; }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--gray-dark); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--navy-light);
+    padding: 3rem 2.2rem;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { 
+    transform: translateY(-4px);
+    border-color: rgba(255, 60, 32, 0.3);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    height: 100%; width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .service-num {
+    position: absolute; top: 2rem; right: 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+  }
+  .service-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    text-transform: uppercase;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--steel);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* ===== PORTFOLIO ===== */
+  
+  }
+  .portfolio-label span { display: block; font-size: 0.8rem; color: var(--accent); font-weight: 600; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
+
+  /* ===== GALLERY ===== */
+  #gallery {
+    background: var(--navy);
+    padding-bottom: 100px;
+  }
+  .gallery-strip {
+    display: flex; gap: 12px;
+    margin-top: 3rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--navy-dark);
+  }
+  .gallery-strip img {
+    height: 240px;
+    width: 320px;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: brightness(0.6);
+    transition: filter 0.3s, transform 0.3s;
+  }
+  .gallery-strip img:hover { filter: brightness(0.9); transform: scale(1.02); }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--gray-dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .ci-item { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.25rem; background: var(--navy-light); border-radius: 6px; }
+  .ci-icon {
+    width: 44px; height: 44px;
+    background: rgba(255, 60, 32, 0.08);
+    border: 1px solid rgba(255, 60, 32, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .ci-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .ci-value { font-size: 0.95rem; color: #f4f4f5; line-height: 1.5; }
+
+  .map-wrap {
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .map-wrap iframe { display: block; width: 100%; height: 300px; border: none; filter: invert(90%) hue-rotate(180deg) brightness(0.7); }
+  .map-tag {
+    padding: 1rem 1.25rem;
+    background: var(--navy-dark);
+    font-size: 0.8rem;
+    color: var(--steel);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .contact-form {
+    background: var(--navy-light);
+    padding: 3rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.02);
+  }
+  .form-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #a1a1aa; margin-bottom: 0.5rem; }
+  input, textarea, select {
+    width: 100%;
+    background: var(--navy-dark);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--white);
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 110px; }
+  select option { background: var(--navy-dark); }
+  .btn-submit {
+    width: 100%;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--accent-light); }
+
+  /* ===== WHATSAPP ===== */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 999;
+    background: #25D366;
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    transition: transform 0.2s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.08); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy-dark);
+    border-top: 1px solid rgba(255, 26, 26, 0.1);
+    padding: 4rem 5% 2.5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.4rem; display: block; text-decoration: none; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; font-weight: 400; }
+  .footer-col h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.65rem; }
+  .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--text-muted); }
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-links a {
+    width: 36px; height: 36px;
+    background: var(--navy-light);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--steel);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .social-links a:hover { background: var(--accent); color: var(--white); }
+
+  /* Mobile Nav */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 70px; left: 0; right: 0; bottom: 0;
+    background: var(--navy-dark);
+    padding: 2rem 5%;
+    z-index: 999;
+    gap: 1.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    padding-bottom: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .team-grid, .services-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-item:first-child { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { display: none; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .team-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:first-child { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+
+<a href="#home" style="display:flex;align-items:center;text-decoration:none;gap:12px;">
+
+    <img src="sai kurpa photo.jpg"
+         alt="Sai Krupa Fabrication Logo"
+         style="
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            object-fit:cover;
+            border:2px solid white;
+         ">
+
+    <div>
+        <div style="
+            color:white;
+            font-size:24px;
+            font-weight:700;
+            letter-spacing:2px;
+            font-family:Poppins,sans-serif;">
+            SAI KRUPA
+        </div>
+
+        <div style="
+            color:#bdbdbd;
+            font-size:11px;
+            letter-spacing:5px;
+            font-family:Poppins,sans-serif;">
+            FABRICATION
+        </div>
+    </div>
+
+</a>
+
+</a>
+
+</a>
+  <br>
+  <ul class="nav-links">
+    <br>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#hiring" class="nav-cta">we are hiring</a></li>
+    
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#hiring" onclick="toggleMenu()">we are hiring</a>
+</div>
+
+<section id="home">
+  <div class="hero-content">
+    <span class="hero-badge">✦ Est. 2000 — phalthan , Maharashtra</span>
+    <h1 class="hero-title">
+      Metal<br>
+      <span class="line2">Fabrication Services</span>
+    </h1>
+    <p class="hero-desc">
+      From structural steel to ornamental gates — Sai Kurpa Fabricators delivers
+      high-quality metal fabrication, welding, and CNC cutting solutions for industrial,
+      commercial, and custom projects across Phalthan and beyond.
+    </p>
+    <div class="hero-btns">
+      
+      <a href="#gallery" class="btn-outline">View Our Work</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Projects Done</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=800&q=80" alt="Fabrication workshop">
+      <div class="about-img-accent"></div>
+      <div class="about-img-year">
+        <div class="y-num">20+</div>
+        <div class="y-text">Years of<br>Excellence</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">▸ About Sai Kurpa</div>
+      <h2 class="section-title">Built on Steel,<br>Driven by Craft</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="margin-bottom:1rem;">
+        Founded in 2000, Sai Kurpa Fabricators has grown from a small workshop in Phalthan into
+        a trusted name in precision metal fabrication. We combine traditional craftsmanship with
+        modern CNC technology to deliver results that last.
+      </p>
+      <p class="section-sub">
+        Our team of skilled fabricators, welders, and designers are passionate about metalwork,
+        whether it's a custom gate, a structural steel frame, or intricate ornamental pieces.
+      </p>
+      <div class="about-features">
+        <div class="af-item">
+          <span class="af-icon">🏭</span>
+          <div class="af-text"><strong>State-of-Art Workshop</strong>Equipped with CNC, MIG, TIG & Arc welding</div>
+        </div>
+        <div class="af-item">
+          <span class="af-icon">🛡️</span>
+          <div class="af-text"><strong>Quality Certified</strong>ISO-compliant processes & materials</div>
+        </div>
+        <div class="af-item">
+          <span class="af-icon">⏱️</span>
+          <div class="af-text"><strong>On-Time Delivery</strong>Projects completed within agreed timelines</div>
+        </div>
+        <div class="af-item">
+          <span class="af-icon">🔩</span>
+          <div class="af-text"><strong>Custom Solutions</strong>No job too complex or too small</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<br><br>
+<br><br>
+  
+  <center>
+ <p style="display:inline-block; background:#ff9800; color:black; padding:10px 14px; border-radius:20px; font-size:14px; font-weight:600; margin:0;">
+    Founder
+</p>
+
+<br>
+    <br>
+    <div style="width:330px; background:#fff; border-radius:10px; overflow:hidden; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+    <img src="founder_photo.jpeg"
+         alt="anil nimbalkar"
+         style="width:100%; height:300px; object-fit:cover;">
+
+    <div style="padding:12px;">
+        <div style="font-size:18px; font-weight:600; margin-bottom:5px;">
+            Anil Nimbalkar
+        </div>
+
+        <div style="font-size:14px; color : black;">
+           Founder <br>
+           <br>
+            < Anil Nimbalkar  > <br>
+           <br>
+           With years of experience in fabrication and metalwork, Anil Nimbalkar established the company with a commitment to quality, precision, and customer satisfaction. Under his leadership, the business has successfully delivered fabrication solutions for industrial, commercial, and residential projects.
+        </div>
+    </div>
+
+</div>
+  </center>
+
+<section id="services">
+  <div style="text-align:center; max-width: 600px; margin: 0 auto;">
+    <div class="section-tag">▸ What We Do</div>
+    <h2 class="section-title">Our Services</h2>
+    <div class="divider" style="margin:1rem auto 0;"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">⚙️</span>
+      <div class="service-title">Metal Fabrication</div>
+      <p class="service-desc">Custom structural and decorative metalwork fabricated to precise specifications using high-grade steel, stainless steel, and aluminium.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">🔥</span>
+      <div class="service-title">Welding</div>
+      <p class="service-desc">MIG, TIG, and Arc welding services for residential, commercial, and heavy industrial applications. Certified for structural welding.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">🖥️</span>
+      <div class="service-title">CNC Cutting</div>
+      <p class="service-desc">Computer-controlled precision cutting and plasma cutting for complex shapes, patterns, and profiles with tight tolerances.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">🚪</span>
+      <div class="service-title">Gates & Grills</div>
+      <p class="service-desc">Custom-designed sliding gates, swing gates, window grills, and security grills — functional, durable, and aesthetically refined.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <span class="service-icon">🏗️</span>
+      <div class="service-title">Industrial Fabrication</div>
+      <p class="service-desc">Heavy-duty fabrication for industrial machinery frames, mezzanine structures, hoppers, tanks, and process equipment.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <span class="service-icon">✏️</span>
+      <div class="service-title">Custom Fabrication</div>
+      <p class="service-desc">Have a unique requirement? We design and fabricate completely custom metal components from your drawings or concept.</p>
+    </div>
+  </div>
+</section>
+
+
+<div>
+<section id="gallery">
+  <div class="section-tag">▸ Gallery</div>
+  <h2 class="section-title">Completed Projects</h2>
+  <div class="divider"></div>
+  <p class="section-sub">A glimpse inside our workshop and fabrication floor.</p>
+ <div class="gallery-strip">
+
+  <a href="c:\Users\Admin\OneDrive\Pictures\familiy\WhatsApp Image 2026-06-03 at 1.25.21 PM.jpeg" target="_blank">
+    <img src="c:\Users\Admin\OneDrive\Pictures\familiy\WhatsApp Image 2026-06-03 at 1.25.21 PM.jpeg" alt="Welding sparks"
+         style="cursor:pointer; transition:0.3s; border: radius 20px;px;">
+  </a>
+
+  <a href="WhatsApp Image 2026-06-03 at 1.25.26 PM (2).jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.26 PM (2).jpeg" alt="Metal workshop"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+  <a href="WhatsApp Image 2026-06-03 at 1.25.27 PM.jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.27 PM.jpeg" alt="Steel structure"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+  <a href="WhatsApp Image 2026-06-03 at 1.25.28 PM (1).jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.28 PM (1).jpeg" alt="Fabrication detail"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+  <a href="WhatsApp Image 2026-06-03 at 1.25.28 PM (2).jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.28 PM (2).jpeg" alt="CNC machine"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+  <a href="WhatsApp Image 2026-06-03 at 1.25.29 PM (1).jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.29 PM (1).jpeg" alt="Staircase project"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+  <a href="WhatsApp Image 2026-06-03 at 1.25.29 PM (2).jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.29 PM (2).jpeg" alt="Gate work"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+   <a href="WhatsApp Image 2026-06-03 at 1.25.11 PM.jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.11 PM.jpeg" alt="Gate work"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+   <a href="WhatsApp Image 2026-06-03 at 1.25.17 PM.jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.17 PM.jpeg" alt="Gate work"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+   <a href="WhatsApp Image 2026-06-03 at 1.25.22 PM.jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.22 PM.jpeg" alt="Gate work"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+    <a href="WhatsApp Image 2026-06-03 at 1.25.26 PM (1).jpeg" target="_blank">
+    <img src="WhatsApp Image 2026-06-03 at 1.25.26 PM (1).jpeg" alt="Gate work"
+         style="cursor:pointer; transition:0.3s; border-radius:20px;">
+  </a>
+
+</div>
+</section>
+<section id="contact" style="text-align:center;">
+
+    <div class="section-tag">▸ Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="divider"></div>
+
+    <p class="section-sub">
+        Request a quote, ask about services, or visit us at our workshop.
+    </p>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <div class="ci-item">
+                <div class="ci-icon">📞</div>
+                <div>
+                    <div class="ci-label">Phone</div>
+                    <div class="ci-value">+91 9623047107</div>
+                    <div class="ci-value">+91 9689118676</div>
+                </div>
+            </div>
+
+            <div class="ci-item">
+                <div class="ci-icon">✉️</div>
+                <div>
+                    <div class="ci-label">Email</div>
+                    <div class="ci-value">anilnimbalkar225@gmail.com</div>
+                </div>
+            </div>
+
+            <div class="ci-item">
+                <div class="ci-icon">📍</div>
+                <div>
+                    <div class="ci-label">Workshop Address</div>
+                    <div class="ci-value">
+                        Saikrupa Fabrication, Industrial Area, Kolki, Maharashtra 415523
+                    </div>
+                </div>
+            </div>
+
+            <div class="ci-item">
+                <div class="ci-icon">🕐</div>
+                <div>
+                    <div class="ci-label">Working Hours</div>
+                    <div class="ci-value">Mon – Sun: 9:00 AM – 6:00 PM</div>
+                    <div class="ci-value">Tuesday : Closed</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Clickable Map Image -->
+
+        
+        </button>
+        <div style="margin-top:20px; text-align:center;">
+            <a href="https://maps.app.goo.gl/mQ1NEDPvnRc8c92r9" target="_blank">
+                <img
+                    src="Screenshot 2026-06-03 135904.png"
+                    alt="Saikrupa Fabrication Location"
+                    style="
+                        width:100%;
+                        max-width:800px;
+                        border-radius:10px;
+                        display:block;
+                        margin:auto;
+                    "
+                >
+            </a>
+
+            <p style="margin-top:10px;">
+              <p><button class="btn-primary" style="margin-top:20px;" onclick="window.open('https://maps.app.goo.gl/mQ1NEDPvnRc8c92r9', '_blank')">
+                View on Google Maps
+              </button></p>
+            </p>
+        </div>
+
+    </div>
+
+</section>
+   
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<a href="https://wa.me/919623047107"
+   class="whatsapp-btn"
+   target="_blank"
+   aria-label="Contact via WhatsApp">
+
+    <i class="fab fa-whatsapp"></i>
+</a>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+
+
+<!________________  _________ ____________>
+ <br>
+<div style="text-align:center; padding:20px; margin:20px auto; max-width:400px; border:1px solid #e5e5e5; border-radius:10px; background:#ffffff; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+    
+    <div style="font-size:28px; color:#f4b400; margin-bottom:8px;">
+        ★★★★★
+    </div>
+    
+    <div style="font-size:32px; font-weight:700; color:#222;">
+        4.8 / 5.0
+    </div>
+    
+    <div style="font-size:16px; color:#666; margin-top:8px;">
+        Trusted by 50+ Satisfied Clients
+    </div>
+</div>
+<br>
+
+
+<! _______________ - _____________>
+
+<!-- Hiring Section -->
+<section id="hiring" style="padding: 80px 20px; text-align: center; background: linear-gradient(135deg, #f9f9f9 0%, #f1f1f1 100%); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <h2 style="font-size: 2.5rem; color: #222; margin-bottom: 10px; font-weight: 800; letter-spacing: -0.5px;">
+            Join Our Team
+        </h2>
+        <p style="font-size: 1.1rem; color: #555; margin-bottom: 30px; line-height: 1.6;">
+            We are looking for skilled individuals to help us build the future. Explore our open positions and take the next step in your career.
+        </p>
+
+        <div style="margin-bottom: 35px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <span style="background: #e6f0fa; color: #0066cc; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;">👨‍🏭 Welders</span>
+            <span style="background: #e6f0fa; color: #0066cc; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;">🛠️ Fabricators</span>
+            <span style="background: #e6f0fa; color: #0066cc; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;">🤝 Helpers</span>
+        </div>
+
+        <a href="https://wa.me/919623047107?text=Hello%20I%20am%20interested%20in%20joining%20your%20team"
+           target="_blank"
+           class="apply-btn"
+           style="display: inline-block;
+                  padding: 16px 36px;
+                  background: #ff6b00;
+                  color: white;
+                  text-decoration: none;
+                  border-radius: 50px;
+                  font-weight: bold;
+                  font-size: 1.1rem;
+                  box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+                  transition: all 0.3s ease;">
+            Apply Instantly via WhatsApp
+        </a>
+    </div>
+</section>
+
+<style>
+    .apply-btn:hover {
+        background: #e05e00 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5) !important;
+    }
+</style>
+<!___________________ ______________ ______>
+
+
+
+<br>
+
+<!-- Instagram -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ 
+<a href="https://www.instagram.com/saikrupa3012?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+   target="_blank"
+   aria-label="Instagram"
+   style="display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;background:#E4405F;color:white;border-radius:50%;text-decoration:none;font-size:24px;">
+    <i class="fab fa-instagram"></i>
+
+   
+</a>
+
+<br>
+<br>
+<br>
+<!_______ _____ ______>
+<footer style="text-align:center;padding:20px;background:#111;color:#fff;">
+    © 2026 Saikrupa Fabrication. All Rights Reserved.<br>
+    Built with Quality, Precision & Trust.
+</footer>
